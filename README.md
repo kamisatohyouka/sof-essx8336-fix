@@ -18,8 +18,10 @@ Automated scripts and kernel configuration to fix **Dummy Output** or **no audio
    cd sof-essx8336-fix
 
 2. Make the scripts executable and run the installer:
+   ```bash
    chmod +x install.sh uninstall.sh
    sudo ./install.sh
 
-3. Reboot:
+4. Reboot:
+   ```bash
    sudo reboot
