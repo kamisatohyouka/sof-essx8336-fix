@@ -1,14 +1,14 @@
 # sof-essx8336-fix
 
-Automated scripts and kernel configuration to fix **Dummy Output** or **no audio** issues on laptops equipped with the **Everest Semiconductor ES8336 (`ESSX8336`)** audio codec on Arch Linux and Arch-based distributions (CachyOS, EndeavourOS, Manjaro).
+Automated scripts and configuration to fix **Dummy Output**, **no audio**, or **muted speaker amplifier** issues on laptops equipped with the **Everest Semiconductor ES8336 (`ESSX8336`)** audio codec on Arch Linux and Arch-based distributions (CachyOS, EndeavourOS, Manjaro).
 
-> **Note:** This project was *vibe coded* with AI assistance and tested on real hardware. Feel free to inspect the scripts before running them with `sudo`. Issues are open and welcomed.
+> **Note:** This project was *vibe coded* with AI assistance and tested on real hardware. Feel free to inspect the scripts before running them with `sudo`, and PRs/issues are always welcome!
 
 ## Features
 - Installs required firmware and UCM packages (`sof-firmware`, `alsa-ucm-conf`, `alsa-utils`).
-- Configures `snd-intel-dspcfg` and `snd_soc_sof_es8336` kernel module parameters.
-- Clears corrupted or outdated ALSA state files.
-- Includes a helper script (`essx8336-alsa-init`) to unmute and initialize ALSA mixer channels.
+- Automatically detects if `sof-essx8336` is already recognized by the kernel to avoid unnecessary `modprobe.d` overrides.
+- Includes `essx8336-alsa-init` with an automatic `mute -> unmute` toggle cycle to wake the speaker amplifier GPIO.
+- Installs a universal XDG Autostart entry (`/etc/xdg/autostart/essx8336-autostart.desktop`).
 
 ## Installation
 
