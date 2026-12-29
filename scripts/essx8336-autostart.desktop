@@ -1,0 +1,11 @@
+mkdir -p configs
+cat << 'EOF' > configs/essx8336-autostart.desktop
+[Desktop Entry]
+Type=Application
+Name=ESSX8336 Audio Fix
+Comment=Wake and unmute ES8336 speaker amplifier on login
+Exec=sh -c "sleep 2 && /usr/local/bin/essx8336-alsa-init"
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+EOF
